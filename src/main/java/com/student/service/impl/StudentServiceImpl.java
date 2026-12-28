@@ -27,7 +27,9 @@ import com.student.service.StudentService;
 import com.student.specification.StudentSpecification;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class StudentServiceImpl implements StudentService {
@@ -69,15 +71,20 @@ public class StudentServiceImpl implements StudentService {
 
 	@Override
 	public List<StudentResponseDto> getAllStudents() {
+		log.info("Student fetching");
 		List<Student> all = studentRepository.findAll();
 		List<StudentResponseDto> list = all.stream().map(this::mapToResponseDto).toList();
+		log.info("sucessfully fetch Students {}",list.size());
 		return list;
 	}
 
 	@Override
 	public StudentResponseDto getStudentById(Long id) {
+		log.debug("Fetching student with id: {} ",id);
 		Student student = studentRepository.findById(id)
-				.orElseThrow(() -> new StudentNotFoundException("Student not found by id " + id));
+				.orElseThrow(() ->{ log.warn("Student not found with id: {}",id) ;
+					return new StudentNotFoundException("Student not found by id " + id);});
+		log.info("student fetch successfully with id {} ",id);
 		return mapToResponseDto(student);
 	}
 
