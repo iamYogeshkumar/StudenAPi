@@ -24,7 +24,7 @@ import com.student.repository.StudentRepository;
 import com.student.service.impl.StudentServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
-public class StudentServiceImplTest {
+public class StudentServiceImplUnitTest {
 
 	@Mock
 	private StudentRepository studentRepository;
